@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechOS | Central de Serviços de TI</title>
+<style>
+:root{--navy:#14243a;--navy2:#203b5d;--blue:#2864dc;--bg:#f3f6fb;--white:#fff;--text:#1c2b3d;--muted:#718096;--line:#e5eaf1;--green:#16845b;--orange:#b76a13;--red:#c34444;--purple:#7655c7;--shadow:0 7px 22px #1b2d480c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px "Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.layout{min-height:100vh;display:grid;grid-template-columns:248px 1fr}aside{background:var(--navy);color:#d8e3f1;padding:23px 15px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:11px;padding:0 10px}.logo{width:40px;height:40px;border-radius:12px;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:21px;font-weight:800}.brand b{display:block;color:#fff;font-size:18px}.brand small{color:#9eb1ca;font-size:11px}.nav-caption{font-size:10px;letter-spacing:1.3px;color:#8197b3;padding:0 12px;font-weight:800}nav{display:grid;gap:5px}.nav{border:0;background:transparent;color:#c4d2e3;text-align:left;padding:12px;border-radius:9px;display:flex;gap:12px;align-items:center}.nav:hover,.nav.active{background:#263e5d;color:#fff}.nav.active{box-shadow:inset 3px 0 var(--blue)}.nav .ico{width:19px;text-align:center;font-size:16px}.aside-foot{margin-top:auto;border:1px solid #304762;padding:13px;border-radius:11px;color:#9fb2ca;font-size:12px;line-height:1.5}.aside-foot b{color:#fff;display:block;margin-bottom:5px}
+main{min-width:0}header{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}.crumb{color:var(--muted)}.crumb b{color:var(--text)}.profile{display:flex;align-items:center;gap:10px}.avatar{width:36px;height:36px;border-radius:50%;background:#e6edfc;color:var(--blue);display:grid;place-items:center;font-weight:800}.profile small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.content{padding:29px 32px 45px;max-width:1500px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:23px}h1{font-size:25px;letter-spacing:-.6px;margin:0 0 6px}.sub{margin:0;color:var(--muted)}h2{font-size:16px;margin:0}.btn{border:0;border-radius:8px;padding:10px 15px;font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center}.primary{background:var(--blue);color:white}.primary:hover{background:#1e54c2}.light{background:#eef2f7;color:var(--text)}.outline{background:white;border:1px solid #cbd9f5;color:var(--blue)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}.metric,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.metric{padding:18px;display:flex;justify-content:space-between;align-items:center}.metric label{color:var(--muted);font-size:12px;font-weight:600}.metric strong{font-size:27px;display:block;margin-top:7px}.metric .bubble{width:42px;height:42px;border-radius:12px;background:#eaf1ff;display:grid;place-items:center;font-size:19px}.metric:nth-child(2) .bubble{background:#fff3df}.metric:nth-child(3) .bubble{background:#e7f6ef}.metric:nth-child(4) .bubble{background:#f0edff}
+.panel{padding:19px;margin-bottom:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.muted{color:var(--muted)}.toolbar{display:flex;gap:9px;flex-wrap:wrap}.control{border:1px solid #dce3ec;background:#fff;border-radius:8px;padding:10px 11px;color:var(--text);min-width:145px}.search{min-width:230px}
+table{width:100%;border-collapse:collapse;min-width:760px}th{text-align:left;font-size:10px;letter-spacing:.8px;color:#8794a6;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:14px 9px;border-bottom:1px solid #edf0f5;white-space:nowrap}tbody tr:last-child td{border:0}tbody tr:hover{background:#fafcff}.ticket{font-weight:800;color:var(--blue)}.subline{display:block;color:var(--muted);font-size:11px;margin-top:4px}.pill{display:inline-flex;border-radius:20px;padding:6px 9px;font-size:11px;font-weight:700}.open{background:#eaf1ff;color:var(--blue)}.progress{background:#fff3df;color:var(--orange)}.waiting{background:#ffeded;color:var(--red)}.done{background:#e7f6ef;color:var(--green)}.high{color:var(--red);font-weight:700}.medium{color:var(--orange);font-weight:700}.low{color:var(--green);font-weight:700}
+.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:17px}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick button{border:1px solid var(--line);background:#fbfcff;border-radius:10px;padding:15px;text-align:left;color:var(--text)}.quick button:hover{border-color:#9bb8f6;background:#f6f9ff}.quick b{display:block;margin:7px 0 4px}.quick span{font-size:12px;color:var(--muted)}.progressbar{height:8px;background:#edf1f6;border-radius:10px;overflow:hidden}.progressbar i{display:block;height:100%;background:var(--blue);border-radius:10px}.asset-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}.asset-row:last-child{border:0}
+.view{display:none}.view.active{display:block}.empty{text-align:center;color:var(--muted);padding:30px}
+.modal-bg{display:none;position:fixed;inset:0;background:#101d2db8;z-index:10;padding:20px;overflow:auto;place-items:center}.modal-bg.show{display:grid}.modal{background:white;width:min(760px,100%);border-radius:15px;box-shadow:0 20px 70px #0003;overflow:hidden}.modal-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}.modal-head h2{font-size:18px}.x{border:0;background:#f0f3f7;border-radius:8px;width:32px;height:32px;font-size:20px}.form{padding:21px 22px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#526176}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3ec;border-radius:8px;padding:10px 11px;background:white;color:var(--text)}.field textarea{min-height:82px;resize:vertical}.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.toast{position:fixed;right:22px;bottom:22px;background:#173b30;color:#fff;padding:13px 18px;border-radius:9px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:20}.toast.show{opacity:1;transform:none}.hide{display:none!important}
+@media(max-width:1050px){.layout{grid-template-columns:75px 1fr}aside{align-items:center;padding:20px 9px}.brand{padding:0}.brand div:last-child,.nav-caption,.nav span:last-child,.aside-foot{display:none}.nav{width:52px;justify-content:center;padding:13px 0}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.layout{display:block}aside{display:none}header{height:60px;padding:0 15px}.content{padding:22px 14px}.heading{flex-direction:column}.heading .btn{width:100%}.cards{gap:9px}.metric{padding:13px}.metric strong{font-size:23px}.metric .bubble{display:none}.grid2{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.form{padding:17px}.panel{padding:14px}.panel-head{align-items:flex-start;flex-direction:column}.toolbar,.control,.search{width:100%}}
+@media print{aside,header,.heading button,.toolbar,.action-col{display:none!important}.layout{display:block}.content{padding:0}.panel,.metric{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="logo">T</div><div><b>TechOS</b><small>Central de Serviços de TI</small></div></div>
+  <div class="nav-caption">AMBIENTE CORPORATIVO</div>
+  <nav>
+    <button class="nav active" data-view="dashboard"><span class="ico">▦</span><span>Painel principal</span></button>
+    <button class="nav" data-view="requests"><span class="ico">＋</span><span>Solicitações</span></button>
+    <button class="nav" data-view="orders"><span class="ico">▤</span><span>Ordens de serviço</span></button>
+    <button class="nav" data-view="employees"><span class="ico">♙</span><span>Colaboradores</span></button>
+    <button class="nav" data-view="equipment"><span class="ico">▣</span><span>Equipamentos</span></button>
+    <button class="nav" data-view="stock"><span class="ico">▥</span><span>Peças e materiais</span></button>
+    <button class="nav" data-view="reports"><span class="ico">▧</span><span>Relatórios</span></button>
+  </nav>
+  <div class="aside-foot"><b>Uso interno da empresa</b>Ambiente demonstrativo para abertura e acompanhamento de chamados do setor de TI.</div>
+</aside>
+<main>
+<header><div class="crumb">TechOS / <b id="crumb">Painel principal</b></div><div class="profile"><div class="avatar">TI</div><div><b>Administrador de TI</b><small>Departamento de Tecnologia</small></div></div></header>
+<div class="content">
+  <section class="view active" id="dashboard">
+    <div class="heading"><div><h1>Painel principal</h1><p class="sub">Visão geral das solicitações e manutenções internas.</p></div><button class="btn primary" onclick="openModal('request')">＋ Abrir solicitação</button></div>
+    <div class="cards">
+      <div class="metric"><div><label>Chamados registrados</label><strong id="mTotal">24</strong></div><div class="bubble">▤</div></div>
+      <div class="metric"><div><label>Em atendimento</label><strong id="mProgress">08</strong></div><div class="bubble">⚙</div></div>
+      <div class="metric"><div><label>Aguardando</label><strong id="mWaiting">04</strong></div><div class="bubble">◷</div></div>
+      <div class="metric"><div><label>Concluídos</label><strong id="mDone">12</strong></div><div class="bubble">✓</div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><div class="panel-head"><h2>Solicitações recentes</h2><button class="btn outline" onclick="go('orders')">Ver todas</button></div><div class="table-wrap"><table><thead><tr><th>CHAMADO</th><th>SOLICITANTE / SETOR</th><th>EQUIPAMENTO</th><th>STATUS</th></tr></thead><tbody id="recentBody"></tbody></table></div></div>
+      <div class="panel"><div class="panel-head"><h2>Acesso rápido</h2></div><div class="quick">
+        <button onclick="openModal('request')">＋<b>Abrir chamado</b><span>Registrar problema de TI</span></button>
+        <button onclick="go('equipment')">▣<b>Equipamentos</b><span>Consultar patrimônio</span></button>
+        <button onclick="go('orders')">▤<b>Ordens de serviço</b><span>Acompanhar reparos</span></button>
+        <button onclick="go('reports')">▧<b>Relatórios</b><span>Consultar indicadores</span></button>
+      </div><div style="margin-top:20px"><div class="panel-head"><h2>Chamados por prioridade</h2></div><p class="muted" style="font-size:12px">Alta <b style="float:right">5</b></p><div class="progressbar"><i style="width:65%;background:#c34444"></i></div><p class="muted" style="font-size:12px">Média <b style="float:right">12</b></p><div class="progressbar"><i style="width:80%;background:#d28a27"></i></div><p class="muted" style="font-size:12px">Baixa <b style="float:right">7</b></p><div class="progressbar"><i style="width:35%;background:#16845b"></i></div></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="requests">
+    <div class="heading"><div><h1>Solicitações internas</h1><p class="sub">Chamados abertos pelos colaboradores da empresa.</p></div><button class="btn primary" onclick="openModal('request')">＋ Nova solicitação</button></div>
+    <div class="panel"><div class="panel-head"><h2>Fila de solicitações</h2><div class="toolbar"><input class="control search" id="requestSearch" placeholder="Buscar solicitante, setor ou chamado..."><select class="control" id="requestFilter"><option value="">Todos os status</option><option>Aberta</option><option>Em atendimento</option><option>Aguardando peça</option><option>Concluída</option></select></div></div><div class="table-wrap"><table><thead><tr><th>PROTOCOLO</th><th>SOLICITANTE</th><th>SETOR</th><th>ASSUNTO</th><th>PRIORIDADE</th><th>STATUS</th></tr></thead><tbody id="requestBody"></tbody></table></div></div>
+  </section>
+
+  <section class="view" id="orders">
+    <div class="heading"><div><h1>Ordens de serviço</h1><p class="sub">Gestão técnica dos reparos e intervenções internas.</p></div><button class="btn primary" onclick="openModal('request')">＋ Registrar atendimento</button></div>
+    <div class="panel"><div class="panel-head"><h2>Controle de OS</h2><div class="toolbar"><input class="control search" id="orderSearch" placeholder="Buscar OS, patrimônio ou técnico..."><select class="control" id="orderFilter"><option value="">Todos os status</option><option>Aberta</option><option>Em atendimento</option><option>Aguardando peça</option><option>Concluída</option></select></div></div><div class="table-wrap"><table><thead><tr><th>OS</th><th>COLABORADOR / SETOR</th><th>EQUIPAMENTO</th><th>PATRIMÔNIO</th><th>TÉCNICO</th><th>STATUS</th><th class="action-col">AÇÃO</th></tr></thead><tbody id="orderBody"></tbody></table></div></div>
+  </section>
+
+  <section class="view" id="employees">
+    <div class="heading"><div><h1>Colaboradores e setores</h1><p class="sub">Funcionários que podem solicitar atendimento ao departamento de TI.</p></div><button class="btn primary" onclick="openModal('employee')">＋ Cadastrar colaborador</button></div>
+    <div class="panel"><div class="panel-head"><h2>Diretório interno</h2><input class="control search" id="employeeSearch" placeholder="Buscar colaborador ou setor..."></div><div class="table-wrap"><table><thead><tr><th>COLABORADOR</th><th>MATRÍCULA</th><th>SETOR</th><th>RAMAL / CONTATO</th><th>CHAMADOS</th></tr></thead><tbody id="employeeBody"></tbody></table></div></div>
+  </section>
+
+  <section class="view" id="equipment">
+    <div class="heading"><div><h1>Patrimônio de informática</h1><p class="sub">Equipamentos vinculados aos setores e colaboradores.</p></div><button class="btn primary" onclick="openModal('equipment')">＋ Cadastrar equipamento</button></div>
+    <div class="panel"><div class="panel-head"><h2>Inventário de equipamentos</h2><input class="control search" id="equipmentSearch" placeholder="Buscar patrimônio, modelo ou setor..."></div><div class="table-wrap"><table><thead><tr><th>PATRIMÔNIO</th><th>TIPO</th><th>MARCA / MODELO</th><th>SETOR</th><th>RESPONSÁVEL</th><th>CONDIÇÃO</th></tr></thead><tbody id="equipmentBody"></tbody></table></div></div>
+  </section>
+
+  <section class="view" id="stock">
+    <div class="heading"><div><h1>Peças e materiais</h1><p class="sub">Controle interno de componentes utilizados nos reparos.</p></div><button class="btn primary" onclick="openModal('part')">＋ Adicionar material</button></div>
+    <div class="cards"><div class="metric"><div><label>Itens cadastrados</label><strong id="stockCount">06</strong></div><div class="bubble">▥</div></div><div class="metric"><div><label>Estoque baixo</label><strong id="lowStock">02</strong></div><div class="bubble">!</div></div></div>
+    <div class="panel"><div class="panel-head"><h2>Inventário de peças</h2></div><div class="table-wrap"><table><thead><tr><th>CÓDIGO</th><th>DESCRIÇÃO</th><th>CATEGORIA</th><th>QUANTIDADE</th><th>ESTOQUE MÍNIMO</th><th>STATUS</th></tr></thead><tbody id="stockBody"></tbody></table></div></div>
+  </section>
+
+  <section class="view" id="reports">
+    <div class="heading"><div><h1>Relatórios gerenciais</h1><p class="sub">Indicadores de atendimento e manutenção de TI.</p></div><button class="btn outline" onclick="window.print()">▧ Imprimir relatório</button></div>
+    <div class="cards"><div class="metric"><div><label>Total de solicitações</label><strong id="rTotal">24</strong></div><div class="bubble">▤</div></div><div class="metric"><div><label>Concluídas</label><strong id="rDone">12</strong></div><div class="bubble">✓</div></div><div class="metric"><div><label>Em aberto</label><strong id="rOpen">12</strong></div><div class="bubble">◷</div></div><div class="metric"><div><label>Equipamentos</label><strong>38</strong></div><div class="bubble">▣</div></div></div>
+    <div class="panel"><div class="panel-head"><h2>Distribuição por status</h2></div><div id="reportBars"></div><p class="muted" style="font-size:11px;margin-top:18px">Os indicadores do protótipo são demonstrativos e atualizam conforme os chamados cadastrados nesta sessão.</p></div>
+  </section>
+</div>
+</main>
+</div>
+
+<div class="modal-bg" id="modalBg"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Novo registro</h2><button class="x" onclick="closeModal()">×</button></div><form class="form" id="dynamicForm"><div class="formgrid" id="formFields"></div><div class="form-actions"><button type="button" class="btn light" onclick="closeModal()">Cancelar</button><button class="btn primary" type="submit">Salvar registro</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const data={
+ requests:[
+ {id:125,person:"João Silva",sector:"Recursos Humanos",subject:"Notebook não liga",equipment:"Notebook Dell",asset:"PAT-00125",priority:"Alta",status:"Em atendimento",tech:"Marcos Almeida"},
+ {id:124,person:"Ana Souza",sector:"Financeiro",subject:"Impressora com falha",equipment:"Impressora HP",asset:"PAT-00087",priority:"Média",status:"Aguardando peça",tech:"Pedro Costa"},
+ {id:123,person:"Carlos Lima",sector:"Comercial",subject:"Computador lento",equipment:"Desktop Lenovo",asset:"PAT-00042",priority:"Baixa",status:"Aberta",tech:"A definir"},
+ {id:122,person:"Maria Santos",sector:"Diretoria",subject:"Nobreak emitindo alarme",equipment:"Nobreak SMS",asset:"PAT-00019",priority:"Alta",status:"Concluída",tech:"Marcos Almeida"}
+ ],
+ employees:[
+ {name:"João Silva",mat:"MAT-0018",sector:"Recursos Humanos",contact:"Ramal 218",tickets:3},
+ {name:"Ana Souza",mat:"MAT-0021",sector:"Financeiro",contact:"Ramal 221",tickets:2},
+ {name:"Carlos Lima",mat:"MAT-0034",sector:"Comercial",contact:"Ramal 234",tickets:1},
+ {name:"Maria Santos",mat:"MAT-0003",sector:"Diretoria",contact:"Ramal 203",tickets:4}
+ ],
+ equipment:[
+ {asset:"PAT-00125",type:"Notebook",model:"Dell Latitude 5420",sector:"Recursos Humanos",owner:"João Silva",condition:"Em manutenção"},
+ {asset:"PAT-00087",type:"Impressora",model:"HP LaserJet Pro",sector:"Financeiro",owner:"Ana Souza",condition:"Aguardando peça"},
+ {asset:"PAT-00042",type:"Desktop",model:"Lenovo ThinkCentre",sector:"Comercial",owner:"Carlos Lima",condition:"Em uso"},
+ {asset:"PAT-00019",type:"Nobreak",model:"SMS 1200VA",sector:"Diretoria",owner:"Maria Santos",condition:"Em uso"},
+ {asset:"PAT-00031",type:"Monitor",model:"Dell P2419H",sector:"Contabilidade",owner:"Paulo Reis",condition:"Em uso"}
+ ],
+ stock:[
+ {code:"PEC-001",name:"Memória RAM 8 GB DDR4",cat:"Memória",qty:2,min:3},
+ {code:"PEC-002",name:"SSD 480 GB SATA",cat:"Armazenamento",qty:8,min:2},
+ {code:"PEC-003",name:"Fonte ATX 500 W",cat:"Energia",qty:1,min:2},
+ {code:"PEC-004",name:"Bateria nobreak 12 V",cat:"Energia",qty:6,min:2},
+ {code:"PEC-005",name:"Cabo HDMI",cat:"Acessório",qty:12,min:4},
+ {code:"PEC-006",name:"Cooler 120 mm",cat:"Refrigeração",qty:5,min:2}
+ ]};
+const statusClass=s=>({"Aberta":"open","Em atendimento":"progress","Aguardando peça":"waiting","Concluída":"done"}[s]||"open");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function pill(s){return `<span class="pill ${statusClass(s)}">${esc(s)}</span>`}
+function render(){
+ const req=data.requests;
+ document.getElementById("recentBody").innerHTML=req.slice(0,4).map(r=>`<tr><td class="ticket">#CH-${r.id}</td><td><b>${esc(r.person)}</b><span class="subline">${esc(r.sector)}</span></td><td>${esc(r.equipment)}</td><td>${pill(r.status)}</td></tr>`).join("");
+ document.getElementById("requestBody").innerHTML=req.map(r=>`<tr><td class="ticket">#CH-${r.id}</td><td><b>${esc(r.person)}</b></td><td>${esc(r.sector)}</td><td>${esc(r.subject)}</td><td class="${r.priority==="Alta"?"high":r.priority==="Média"?"medium":"low"}">${esc(r.priority)}</td><td>${pill(r.status)}</td></tr>`).join("");
+ document.getElementById("orderBody").innerHTML=req.map(r=>`<tr><td class="ticket">OS-${2026}-${r.id}</td><td><b>${esc(r.person)}</b><span class="subline">${esc(r.sector)}</span></td><td>${esc(r.equipment)}</td><td>${esc(r.asset)}</td><td>${esc(r.tech)}</td><td>${pill(r.status)}</td><td class="action-col"><button class="btn outline" onclick="advance(${r.id})">Atualizar</button></td></tr>`).join("");
+ document.getElementById("employeeBody").innerHTML=data.employees.map(e=>`<tr><td><b>${esc(e.name)}</b></td><td>${esc(e.mat)}</td><td>${esc(e.sector)}</td><td>${esc(e.contact)}</td><td>${e.tickets}</td></tr>`).join("");
+ document.getElementById("equipmentBody").innerHTML=data.equipment.map(e=>`<tr><td class="ticket">${esc(e.asset)}</td><td>${esc(e.type)}</td><td>${esc(e.model)}</td><td>${esc(e.sector)}</td><td>${esc(e.owner)}</td><td>${esc(e.condition)}</td></tr>`).join("");
+ document.getElementById("stockBody").innerHTML=data.stock.map(p=>`<tr><td class="ticket">${esc(p.code)}</td><td><b>${esc(p.name)}</b></td><td>${esc(p.cat)}</td><td>${p.qty}</td><td>${p.min}</td><td>${p.qty<=p.min?'<span class="pill waiting">Estoque baixo</span>':'<span class="pill done">Disponível</span>'}</td></tr>`).join("");
+ const total=req.length,done=req.filter(r=>r.status==="Concluída").length,wait=req.filter(r=>r.status==="Aguardando peça").length,progress=req.filter(r=>r.status==="Em atendimento").length,open=req.filter(r=>r.status==="Aberta").length;
+ ["mTotal","rTotal"].forEach(id=>document.getElementById(id).textContent=total);
+ document.getElementById("mProgress").textContent=progress;document.getElementById("mWaiting").textContent=wait;document.getElementById("mDone").textContent=done;
+ document.getElementById("rDone").textContent=done;document.getElementById("rOpen").textContent=total-done;
+ document.getElementById("stockCount").textContent=data.stock.length;document.getElementById("lowStock").textContent=data.stock.filter(p=>p.qty<=p.min).length;
+ const vals=[["Aberta",open,"#2864dc"],["Em atendimento",progress,"#b76a13"],["Aguardando peça",wait,"#c34444"],["Concluída",done,"#16845b"]];
+ document.getElementById("reportBars").innerHTML=vals.map(([name,n,color])=>`<div style="margin:16px 0"><div style="display:flex;justify-content:space-between;margin-bottom:7px"><b>${name}</b><span>${n} (${total?Math.round(n/total*100):0}%)</span></div><div class="progressbar"><i style="width:${total?n/total*100:0}%;background:${color}"></i></div></div>`).join("");
+}
+function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.view===id));document.getElementById("crumb").textContent=({dashboard:"Painel principal",requests:"Solicitações",orders:"Ordens de serviço",employees:"Colaboradores",equipment:"Equipamentos",stock:"Peças e materiais",reports:"Relatórios"})[id];}
+document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>go(n.dataset.view)));
+function filterTable(inputId,selectId,bodyId,keys,statusKey){const q=(document.getElementById(inputId)?.value||"").toLowerCase(),s=document.getElementById(selectId)?.value||"";document.querySelectorAll(`#${bodyId} tr`).forEach(tr=>{const text=tr.innerText.toLowerCase();tr.style.display=text.includes(q)&&(!s||text.includes(s.toLowerCase()))?"":"none";});}
+["requestSearch","requestFilter"].forEach(id=>document.getElementById(id).addEventListener(id.endsWith("Search")?"input":"change",()=>filterTable("requestSearch","requestFilter","requestBody")));
+["orderSearch","orderFilter"].forEach(id=>document.getElementById(id).addEventListener(id.endsWith("Search")?"input":"change",()=>filterTable("orderSearch","orderFilter","orderBody")));
+document.getElementById("employeeSearch").addEventListener("input",()=>filterTable("employeeSearch",null,"employeeBody"));
+document.getElementById("equipmentSearch").addEventListener("input",()=>filterTable("equipmentSearch",null,"equipmentBody"));
+function advance(id){const r=data.requests.find(x=>x.id===id);const states=["Aberta","Em atendimento","Aguardando peça","Concluída"];r.status=states[(states.indexOf(r.status)+1)%states.length];render();toast("Status do atendimento atualizado.");}
+const configs={
+ request:{title:"Abrir solicitação interna",fields:[["person","Nome do solicitante","text",true],["sector","Setor / departamento","text",true],["contact","Ramal ou contato","text",false],["equipment","Equipamento","select",true,["Desktop / Gabinete","Notebook","Nobreak","Monitor","Impressora","Outro"]],["asset","Nº de patrimônio","text",false],["priority","Prioridade","select",true,["Baixa","Média","Alta","Urgente"]],["subject","Assunto / defeito relatado","textarea",true],["details","Descrição complementar","textarea",false]]},
+ employee:{title:"Cadastrar colaborador",fields:[["name","Nome completo","text",true],["mat","Matrícula","text",true],["sector","Setor / departamento","text",true],["contact","Ramal / contato","text",false]]},
+ equipment:{title:"Cadastrar equipamento",fields:[["asset","Nº de patrimônio","text",true],["type","Tipo de equipamento","select",true,["Desktop","Notebook","Nobreak","Monitor","Impressora","Outro"]],["model","Marca / modelo","text",true],["sector","Setor","text",true],["owner","Responsável","text",false]]},
+ part:{title:"Adicionar peça ou material",fields:[["name","Descrição do material","text",true],["code","Código","text",true],["cat","Categoria","text",true],["qty","Quantidade","number",true],["min","Estoque mínimo","number",true]]}
+};
+let currentType="";
+function openModal(type){currentType=type;const c=configs[type];document.getElementById("modalTitle").textContent=c.title;document.getElementById("formFields").innerHTML=c.fields.map(f=>{let [name,label,kind,required,opts]=f;let control=kind==="select"?`<select name="${name}" ${required?"required":""}><option value="">Selecione...</option>${opts.map(o=>`<option>${o}</option>`).join("")}</select>`:kind==="textarea"?`<textarea name="${name}" ${required?"required":""} placeholder="Descreva..."></textarea>`:`<input name="${name}" type="${kind}" ${required?"required":""} ${kind==="number"?'min="0"':''} placeholder="Digite ${label.toLowerCase()}">`;return `<div class="field ${kind==="textarea"?"full":""}"><label>${label}${required?" *":""}</label>${control}</div>`}).join("");document.getElementById("modalBg").classList.add("show");}
+function closeModal(){document.getElementById("modalBg").classList.remove("show")}
+document.getElementById("modalBg").addEventListener("click",e=>{if(e.target.id==="modalBg")closeModal()});
+document.getElementById("dynamicForm").addEventListener("submit",e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target).entries());
+ if(currentType==="request"){const id=Math.max(100,...data.requests.map(r=>r.id))+1;data.requests.unshift({id,person:obj.person,sector:obj.sector,subject:obj.subject,equipment:obj.equipment,asset:obj.asset||"Não informado",priority:obj.priority,status:"Aberta",tech:"A definir"});go("requests");}
+ if(currentType==="employee"){data.employees.push({...obj,tickets:0});go("employees");}
+ if(currentType==="equipment"){data.equipment.push({...obj,condition:"Em uso"});go("equipment");}
+ if(currentType==="part"){data.stock.push({...obj,qty:Number(obj.qty),min:Number(obj.min)});go("stock");}
+ render();e.target.reset();closeModal();toast("Registro salvo com sucesso.");});
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+render();
+</script>
+</body>
+</html>
